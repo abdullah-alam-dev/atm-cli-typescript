@@ -1,0 +1,48 @@
+{
+  "name": "atm-cli-typescript",
+  "version": "1.0.0",
+  "description": "An interactive ATM simulator for the terminal, written in strict TypeScript with zero runtime dependencies.",
+  "type": "module",
+  "bin": {
+    "atm-cli": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "atm",
+    "cli",
+    "typescript",
+    "nodejs",
+    "banking",
+    "terminal",
+    "smit"
+  ],
+  "author": "Abdullah Alam (https://github.com/abdullah-alam-dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullah-alam-dev/atm-cli-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abdullah-alam-dev/atm-cli-typescript/issues"
+  },
+  "homepage": "https://github.com/abdullah-alam-dev/atm-cli-typescript#readme",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

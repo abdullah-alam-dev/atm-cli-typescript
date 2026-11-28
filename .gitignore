@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local ATM data (balances, PIN hashes)
+data/
+.atm-cli/
+bank.json
+*.tmp
+
+# Logs and coverage
+npm-debug.log*
+coverage/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
