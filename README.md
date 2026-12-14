@@ -1,56 +1,81 @@
-# ATM CLI · TypeScript
+<div align="center">
+
+# 🏧 ATM CLI · TypeScript
+
+### A whole bank branch, living in your terminal.
+
+Sign in with a masked PIN. Withdraw cash and watch the machine count out
+Rs 5,000, Rs 1,000 and Rs 500 notes. Transfer to a friend, print a receipt,
+check your mini statement — then quit, come back tomorrow, and your balance
+is still there. All in **Pakistani Rupees**, all in **strict TypeScript**,
+with **zero runtime dependencies**.
 
 [![CI](https://github.com/abdullah-alam-dev/atm-cli-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/atm-cli-typescript/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.18-339933?logo=node.js&logoColor=white)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
+![Tests](https://img.shields.io/badge/tests-70-brightgreen)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-**An interactive ATM simulator for your terminal.** Sign in with a masked PIN, withdraw cash with a real note breakdown, deposit, transfer between accounts, change your PIN and print a mini statement or receipt. Balances are saved between runs. Amounts are shown in Pakistani Rupees.
+| 🧪 Tests | 📦 Runtime deps | 🔑 Demo accounts | 💸 Daily limit | 🖥️ Runtime |
+|:---:|:---:|:---:|:---:|:---:|
+| **70** in 7 files | **0** | **3** ready to use | **Rs 100,000** | Node ≥ 18.18 |
 
-It's written in strict TypeScript with **zero runtime dependencies**. The banking rules live in a pure domain layer with no I/O, and **70 automated tests** cover it, from unit tests up to end-to-end runs of the real CLI.
+**[✨ First 60 seconds](#-first-60-seconds)** ·
+**[🎬 See it run](#-see-it-run)** ·
+**[🏧 What it does](#-what-it-does)** ·
+**[🧪 Proof](#-proof-not-promises)** ·
+**[🚀 Quickstart](#-quickstart)** ·
+**[🔑 Demo accounts](#-demo-accounts)** ·
+**[🧭 How it works](#-how-it-works)** ·
+**[🧱 Architecture](#-architecture)** ·
+**[🚧 Honest limitations](#-honest-limitations)** ·
+**[🔭 Roadmap](#-roadmap)** ·
+**[📄 License](#-license)**
 
-> This project started as a 46-line assignment script in which the username, the PIN, the menu choice and the amount were all hard-coded and the only output came from `console.log`. It has since been rebuilt into a working, tested and documented application. Abdullah's demo PIN is still `67825`, the same as in the original script.
+</div>
+
+> 🌱 **Where this came from.** This started as a 46-line SMIT assignment script
+> where the username, PIN, menu choice and amount were all hard-coded and the
+> only output was `console.log`. It has since been rebuilt — honestly, at
+> student-project scale — into a working, tested, documented application.
+> Abdullah's demo PIN is still `67825`, the same as in the original script.
 
 ---
 
-## Features
+## ✨ First 60 seconds
 
-**Banking**
-- **Secure sign-in.** Sign in with an account number or a username. The PIN is masked as `*****` while you type it.
-- **Lockout after 3 wrong PINs.** The account is locked for 15 minutes, and the lock is saved, so restarting the app doesn't clear it. A wrong PIN on the *Change PIN* screen also counts toward the lockout.
-- **Balance inquiry.** Shows the available balance and how much you can still withdraw today.
-- **Cash withdrawal.**
-  - The amount must be a multiple of Rs 500.
-  - One withdrawal can't be more than Rs 25,000.
-  - The daily withdrawal limit is Rs 100,000.
-  - You can't withdraw more than your balance.
-  - The machine prints a breakdown of the 5000, 1000 and 500 rupee notes it dispenses.
-- **Fast cash.** Withdraw with one keypress using presets from Rs 1,000 to Rs 25,000.
-- **Cash deposit.** The amount must be a multiple of Rs 100, and you confirm it before it's credited.
-- **Fund transfer.** The machine looks up the recipient and shows their name so you can confirm it. A transfer is all-or-nothing, and one reference number ties together both the debit and the credit.
-- **Change PIN.** You must re-enter your current PIN. The new PIN must be 4–6 digits, can't be easy to guess (`1111`, `1234`, `9876`) and can't be the same as the old one.
-- **Mini statement.** Lists your 10 most recent transactions, newest first, with a timestamp, reference number, running balance and a +/- amount for each.
-- **Printed receipts.** Withdrawals, deposits and transfers can print a receipt in a box.
+```bash
+git clone https://github.com/abdullah-alam-dev/atm-cli-typescript.git
+cd atm-cli-typescript
+npm install
+npm run build
+npm start
+```
 
-**Engineering**
-- **Clean layers.**
-  - `domain/` holds `Account`, `Bank` and `Atm`. These are plain classes with no I/O, and the clock is injected.
-  - `cli/` gathers input and draws the screens.
-  - `storage/` saves the data.
-- **PINs are never stored in plain text.** Each PIN is hashed with `scrypt` using its own salt, and checked with a constant-time comparison.
-- **Saved between runs.** Data goes to `~/.atm-cli/bank.json`. Each save writes a temporary file and then renames it, so a crash can't leave a half-written file. Use `--reset` to get the demo accounts back, or `--ephemeral` to keep everything in memory.
-- **Errors have codes.** Every rule violation is an `AtmError` with a code such as `INSUFFICIENT_FUNDS` or `DAILY_LIMIT_EXCEEDED`, so the UI and the tests check the code instead of the message text.
-- **Terminal UX.**
-  - Colors, boxes and tables are drawn with plain ANSI escape codes. The app honors `NO_COLOR` and `FORCE_COLOR`.
-  - A spinner shows while a request is processing.
-  - Keys typed ahead aren't lost.
-  - **Ctrl+C** exits cleanly with a goodbye message.
-- **Scriptable.** When input is piped in, each line answers one prompt and the answer is echoed, with PINs shown as `*`. The end-to-end tests and the demo below both use this.
+Then, at the prompts:
 
-## Demo
+```text
+? Account number or username (q to quit): abdullah
+? PIN: *****            ← type 67825; it stays masked
+```
 
-The session below was captured from `npm start` by piping in keystrokes. Colors are stripped, and the main menu is shown in full only the first time. Typed interactively, it looks the same, except the PIN appears as `*` characters while you type it.
+You're in, with **Rs 150,000**. Press `3`, withdraw `7500`, and the machine
+counts your cash out note by note — one Rs 5,000, two Rs 1,000s, one Rs 500 —
+offers you a printed receipt, and remembers your new balance of Rs 142,500
+for next time. That's the whole magic trick, and it takes under a minute.
+
+No account to create, no server to start, no API key, no card. Three demo
+customers are seeded on first run (see [Demo accounts](#-demo-accounts)).
+
+---
+
+## 🎬 See it run
+
+A captured session from `npm start`, keystrokes piped in, colors stripped,
+main menu shown in full only the first time. Typed interactively it looks
+the same, except the PIN appears as `*` characters while you type it.
+Note the deliberate wrong PIN first — the machine counts your attempts.
 
 ```text
   ╭────────────────────────────────────────────────────╮
@@ -140,21 +165,90 @@ The session below was captured from `npm start` by piping in keystrokes. Colors 
   ℹ Thank you for banking with SMIT Bank, Abdullah. Please take your card. Goodbye!
 ```
 
-## Demo accounts
+---
 
-All three accounts are created on the first run and restored with `--reset`.
+## 🏧 What it does
 
-| Account no. | Username   | PIN     | Holder        | Opening balance |
-| ----------- | ---------- | ------- | ------------- | --------------- |
-| `10012345`  | `abdullah` | `67825` | Abdullah Alam | Rs 150,000      |
-| `10023456`  | `ayesha`   | `2580`  | Ayesha Khan   | Rs 85,000       |
-| `10034567`  | `bilal`    | `7391`  | Bilal Ahmed   | Rs 12,500       |
+### Banking, the way a real machine behaves
 
-At the sign-in prompt you can enter either the account number or the username.
+- **🔐 Secure sign-in** — account number *or* username; the PIN is masked
+  as `*****` while you type.
+- **🔒 3-strike lockout** — three wrong PINs lock the account for
+  **15 minutes**, and the lock is persisted, so restarting the app doesn't
+  clear it. A wrong PIN on the *Change PIN* screen counts too.
+- **💰 Balance inquiry** — available balance plus how much you can still
+  withdraw today.
+- **💸 Cash withdrawal with a note breakdown** — multiples of Rs 500, max
+  **Rs 25,000** per transaction, **Rs 100,000** daily limit, never more
+  than your balance, dispensed as the fewest Rs 5,000 / 1,000 / 500 notes.
+- **⚡ Fast cash** — one keypress, presets from Rs 1,000 to Rs 25,000.
+- **🏦 Cash deposit** — multiples of Rs 100, confirmed before it's credited.
+- **↔️ Fund transfer** — the recipient is looked up and their name shown for
+  confirmation; the transfer is all-or-nothing, and one reference number
+  ties the debit and the credit together.
+- **🔢 Change PIN** — current PIN required; the new one must be 4–6 digits,
+  not guessable (`1111`, `1234`, `9876` are refused) and not the old one.
+- **🧾 Mini statement & receipts** — your 10 most recent transactions,
+  newest first, with timestamps, references and running balances; boxed
+  receipts for withdrawals, deposits and transfers.
 
-## Getting started
+### Engineering, quietly doing the heavy lifting
 
-Requires **Node.js 18.18 or later** (CI runs on Node 20).
+- **🧩 Clean layers** — `domain/` is pure business logic with no I/O and an
+  injected clock; `cli/` draws screens; `storage/` persists. The UI never
+  mutates data directly — it calls `Atm` and catches typed errors.
+- **🛡️ PINs are never stored in plain text** — each is hashed with
+  `scrypt` and its own salt, verified with a constant-time comparison.
+- **💾 Saved between runs** — state lives in `~/.atm-cli/bank.json`, written
+  via temp-file-then-rename so a crash can't leave a half-written file.
+  `--reset` restores the demo accounts; `--ephemeral` keeps it all in memory.
+- **🏷️ Errors have codes** — every rule violation is an `AtmError` with a
+  code like `INSUFFICIENT_FUNDS` or `DAILY_LIMIT_EXCEEDED`, so the UI and
+  the tests assert on the code, not on message text.
+- **🎨 Terminal UX from scratch** — colors, boxes and tables drawn with raw
+  ANSI codes (honoring `NO_COLOR` / `FORCE_COLOR`), a processing spinner,
+  type-ahead that isn't lost, and a clean Ctrl+C goodbye.
+- **🤖 Scriptable** — pipe input in and each line answers one prompt, echoed
+  back with PINs as `*`. The end-to-end tests and the demo above use this.
+
+---
+
+## 🧪 Proof, not promises
+
+**70 automated tests** across 7 files, run with Node's built-in test runner
+(`node:test`) through `tsx` — no test framework dependency. Time-based rules
+(the 15-minute lockout, the daily limit resetting at midnight) are tested
+against a fake injected clock, so no test ever waits on real time.
+
+| File | Tests | Covers |
+|---|---:|---|
+| `test/bank.test.ts` | 23 | Sign-in, 3-attempt lockout and its expiry, deposits, overdraft protection, daily limit and midnight reset, atomic transfers, PIN changes, snapshot round-trips |
+| `test/atm.test.ts` | 16 | Session guard, note breakdown, per-transaction cap, deposit rules, recipient lookup, lockout ending the session, mini-statement order |
+| `test/cli.e2e.test.ts` | 9 | The **real CLI** driven by scripted stdin: withdraw, persist, transfer, deposit, validation messages, lockout, change PIN, EOF, `--help` |
+| `test/line-editor.test.ts` | 6 | Masked input, backspace, max length, Ctrl+C / Ctrl+D |
+| `test/money.test.ts` | 6 | PKR formatting, fewest-notes breakdown, parsing amounts like `Rs 5,000` |
+| `test/file-store.test.ts` | 5 | Save/load, missing or corrupt files, `ATM_DATA_DIR` |
+| `test/pin.test.ts` | 5 | Salted hashing, PIN format, weak-PIN rejection |
+| **Total** | **70** | |
+
+```bash
+npm test            # the full suite
+npm run typecheck   # strict tsc over src + tests
+```
+
+CI (GitHub Actions, Node 20) installs, type-checks, builds, tests, and
+smoke-runs the built CLI on every push and pull request.
+
+**Zero runtime dependencies** is literal: `package.json` has no
+`dependencies` at all. The only dev dependencies are `typescript`, `tsx`
+and `@types/node`. At runtime it's Node's standard library only —
+`node:readline`, `node:crypto`, `node:fs`, `node:util`, `Intl.NumberFormat`.
+
+---
+
+## 🚀 Quickstart
+
+Requires **Node.js 18.18 or later** (CI runs Node 20).
 
 ```bash
 git clone https://github.com/abdullah-alam-dev/atm-cli-typescript.git
@@ -164,15 +258,15 @@ npm run build
 npm start
 ```
 
-| Command             | What it does                                            |
-| ------------------- | ------------------------------------------------------- |
-| `npm start`         | Run the compiled CLI (`dist/index.js`)                  |
-| `npm run dev`       | Run straight from TypeScript with `tsx` (no build step) |
-| `npm run build`     | Compile `src/` to `dist/` with `tsc`                    |
-| `npm test`          | Run the full test suite                                 |
-| `npm run typecheck` | Type-check the source and the tests                     |
+| Command | What it does |
+|---|---|
+| `npm start` | Run the compiled CLI (`dist/index.js`) |
+| `npm run dev` | Run straight from TypeScript with `tsx` (no build step) |
+| `npm run build` | Compile `src/` to `dist/` with `tsc` |
+| `npm test` | Run the full 70-test suite |
+| `npm run typecheck` | Type-check source and tests |
 
-### CLI options
+### Options
 
 ```text
 npm start -- --help         # usage and demo credentials
@@ -181,46 +275,81 @@ npm start -- --ephemeral    # don't read or write the data file
 npm start -- --no-color     # plain output
 ```
 
-To keep data in a different folder, set `ATM_DATA_DIR`. To install the CLI globally as the `atm-cli` command, run `npm install -g .`.
+Set `ATM_DATA_DIR` to keep data somewhere other than `~/.atm-cli/`.
+Prefer a real command? `npm install -g .` installs the `atm-cli` binary
+(`bin` → `dist/index.js`).
 
 ### Scripted runs
 
-Input can be piped in, which is useful for demos and CI:
+Input can be piped in — handy for demos and CI:
 
 ```bash
 printf 'abdullah\n67825\n2\n3\nn\n0\n' | npm start --silent
 ```
 
-This signs in, chooses Fast Cash and then Rs 5,000, declines the receipt, and exits.
+That signs in, chooses Fast Cash → Rs 5,000, declines the receipt, and exits.
 
-## Testing
+---
 
-```bash
-npm test
+## 🔑 Demo accounts
+
+Created on first run, restored any time with `--reset`. Sign in with either
+the account number or the username.
+
+| Account no. | Username | PIN | Holder | Opening balance |
+|---|---|---|---|---:|
+| `10012345` | `abdullah` | `67825` | Abdullah Alam | Rs 150,000 |
+| `10023456` | `ayesha` | `2580` | Ayesha Khan | Rs 85,000 |
+| `10034567` | `bilal` | `7391` | Bilal Ahmed | Rs 12,500 |
+
+> These PINs are public on purpose — it's a simulator with play money.
+> Try locking Bilal out with three wrong PINs, then restarting the app:
+> he's still locked. That's the persistence doing its job.
+
+---
+
+## 🧭 How it works
+
+Every session walks the same state machine — and the lockout branch is a
+real, persisted state, not just a message:
+
+```mermaid
+stateDiagram-v2
+    [*] --> SignedOut
+    SignedOut --> SignedIn: correct PIN
+    SignedOut --> SignedOut: wrong PIN (attempts left)
+    SignedOut --> Locked: 3rd wrong PIN
+    Locked --> SignedOut: 15 minutes pass
+    SignedIn --> SignedIn: withdraw · deposit · transfer · statement
+    SignedIn --> Locked: wrong PIN on Change PIN (3rd strike)
+    SignedIn --> SignedOut: logout
+    SignedIn --> [*]: exit
+    SignedOut --> [*]: quit
 ```
 
-The suite uses Node's built-in test runner, `node:test`, through `tsx`. The tests:
+Rules are split the way real banking splits them:
 
-| File                       | Covers                                                                                                |
-| -------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `test/bank.test.ts`        | Sign-in, 3-attempt lockout and its expiry, deposits, overdraft protection, the daily limit and its reset at midnight, atomic transfers, PIN changes, snapshot round-trips |
-| `test/atm.test.ts`         | Session guard, note breakdown, the per-transaction cap, deposit rules, recipient lookup, a lockout ending the session, mini statement order |
-| `test/money.test.ts`       | PKR formatting, fewest-notes breakdown, parsing amounts like `Rs 5,000`                               |
-| `test/pin.test.ts`         | Salted hashing, PIN format, rejection of weak PINs                                                    |
-| `test/line-editor.test.ts` | Masked input, backspace, max length, Ctrl+C and Ctrl+D handling                                       |
-| `test/file-store.test.ts`  | Saving and loading data, missing or corrupt files, `ATM_DATA_DIR`                                     |
-| `test/cli.e2e.test.ts`     | The **real CLI** run with scripted stdin: withdraw, persist, transfer, deposit, validation messages, lockout, change PIN, EOF, `--help` |
+- **The Bank** owns account-level rules wherever they're used: PIN lockout,
+  the daily withdrawal limit, overdraft protection, atomic transfers.
+- **The ATM** owns machine-level rules: which notes it holds, the
+  per-transaction cap, the session itself.
+- **Every transaction is recorded** with its resulting balance and a
+  timestamp, so the daily limit is derived from history — no separate
+  counter to drift out of sync.
 
-Time-based rules such as the lockout window and the daily limit are tested with a fake injected clock, so no test waits on real time.
+---
 
-## Tech stack
+## 🧱 Architecture
 
-- **TypeScript 5** with the strictest useful compiler settings: `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. Private state uses ES `#private` fields.
-- **Node.js** standard library only at runtime: `node:readline` for keypresses, `node:crypto` for scrypt, `node:fs`, `node:util` for `parseArgs`, and `Intl.NumberFormat` for formatting PKR.
-- **tsx** and **node:test** for development and testing.
-- **GitHub Actions** runs CI: install, type-check, build, test and a smoke run of the built CLI.
-
-## Project structure
+```mermaid
+flowchart LR
+    User([👤 You]) --> CLI["src/cli<br/>screens · masking · ANSI"]
+    CLI --> ATM["src/domain/atm.ts<br/>session + machine rules"]
+    ATM --> Bank["src/domain/bank.ts<br/>auth · lockout · limits"]
+    Bank --> Account["src/domain/account.ts<br/>balance · PIN hash · history"]
+    CLI -.->|save / load| Store["src/storage/file-store.ts<br/>atomic JSON writes"]
+    Store -.-> Disk[("~/.atm-cli/bank.json")]
+```
 
 ```text
 atm-cli-typescript/
@@ -233,8 +362,9 @@ atm-cli-typescript/
 │   │   ├── money.ts          # PKR formatting, note breakdown, amount parsing
 │   │   ├── pin.ts            # scrypt hashing, PIN strength rules
 │   │   ├── errors.ts         # AtmError with typed error codes
-│   │   ├── seed.ts           # Demo accounts
-│   │   └── types.ts          # Transaction / snapshot types, Clock
+│   │   ├── seed.ts           # The three demo accounts
+│   │   ├── types.ts          # Transaction / snapshot types, Clock
+│   │   └── index.ts          # Domain barrel export
 │   ├── cli/                  # Presentation layer
 │   │   ├── app.ts            # Screens and menu flows
 │   │   ├── terminal.ts       # Raw-mode TTY input with masking; scripted stdin mode
@@ -244,20 +374,65 @@ atm-cli-typescript/
 │   │   └── ansi.ts           # Colors and ANSI-aware string widths
 │   └── storage/
 │       └── file-store.ts     # JSON persistence with atomic writes
-├── test/                     # Unit + end-to-end tests
-├── .github/workflows/ci.yml
+├── test/                     # 70 unit + end-to-end tests
+├── .github/workflows/ci.yml  # typecheck · build · test · smoke run
 ├── tsconfig.json             # Strict type-checking for src + test
 └── tsconfig.build.json       # Emits dist/ from src/
 ```
 
-## Design notes
+TypeScript is configured strictly and then some: `strict`,
+`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+`noUnusedLocals`/`noUnusedParameters`, `verbatimModuleSyntax` — with ES
+`#private` fields for state that should stay private.
 
-- **Bank or ATM.** Each rule belongs to one of the two. The bank owns the rules that apply to an account wherever it's used: the PIN lockout, the daily withdrawal limit and overdraft protection. The ATM owns the rules of the machine itself: which notes it holds and the limits on a single transaction. This is how real banking systems split responsibility, and it keeps each class small.
-- **Every transaction is recorded.** Each one stores the balance after it and a timestamp, so the daily limit is worked out from the transaction history rather than from a separate counter.
-- **The UI never changes data directly.** `AtmApp` only calls methods on `Atm` and catches `AtmError`, so the whole CLI layer could be replaced with a web or GUI front end without touching any business rules.
+Because the domain layer has no I/O, the whole CLI could be swapped for a
+web or GUI front end without touching a single banking rule.
 
-## About
+---
 
-Built by [Abdullah Alam](https://github.com/abdullah-alam-dev) as part of the **Saylani Mass IT Training (SMIT)** program. The original assignment was to build an ATM machine in TypeScript.
+## 🚧 Honest limitations
+
+This is a learning project built for SMIT, and it doesn't pretend otherwise:
+
+- **It's a simulator.** No real bank, no network, no real money — balances
+  are play rupees in a local JSON file.
+- **Single machine, single user.** State is one file
+  (`~/.atm-cli/bank.json`); there's no server, no sync, no concurrency
+  story beyond atomic file writes.
+- **Demo PINs are public** (they're in the table above). PINs are
+  scrypt-hashed at rest, but anyone with the data file and the published
+  PINs can sign in — fine for a demo, not a security model.
+- **Fixed rules.** Note denominations (500 / 1,000 / 5,000), the
+  Rs 25,000 / Rs 100,000 limits and the 15-minute lockout are constants in
+  code, not configuration.
+- **Terminal only.** No GUI, no card reader, no actual cash — sadly, the
+  note breakdown is where the dispensing ends.
+
+---
+
+## 🔭 Roadmap
+
+Ideas, not promises — in roughly the order they'd be fun to build:
+
+- [ ] Configurable limits and denominations (flags or a config file)
+- [ ] Export a full statement to CSV
+- [ ] Urdu language option for menus and receipts
+- [ ] Interest / savings-account simulation over simulated time
+- [ ] A second front end (web UI) on the same untouched domain layer —
+      the architecture already allows it
+
+---
+
+## 📄 License
+
+Built by [Abdullah Alam](https://github.com/abdullah-alam-dev) as part of
+the **Saylani Mass IT Training (SMIT)** program, where the original
+assignment was simply: *build an ATM machine in TypeScript.*
 
 Licensed under the [MIT License](LICENSE).
+
+<div align="center">
+
+**🏧 Please take your card. Thank you for banking with SMIT Bank.**
+
+</div>
