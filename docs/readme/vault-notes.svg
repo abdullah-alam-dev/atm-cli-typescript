@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="title desc">
+<title id="title">Vault dispensing a Rs 7,500 withdrawal</title>
+<desc id="desc">Animated bank vault wheel beside the fewest-notes breakdown: one Rs 5,000, two Rs 1,000 and one Rs 500 note totalling Rs 7,500.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071522"/><stop offset="1" stop-color="#0a2130"/></linearGradient>
+<radialGradient id="halo" cx=".25" cy=".45" r=".55"><stop offset="0" stop-color="#14532d" stop-opacity=".7"/><stop offset="1" stop-color="#14532d" stop-opacity="0"/></radialGradient>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}.spin{transform-origin:300px 205px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.spinr{transform-origin:300px 205px;animation:spinr 20s linear infinite}@keyframes spinr{to{transform:rotate(-360deg)}}.note{opacity:0;animation:note 12s ease-in-out infinite}.n1{animation-delay:0s}.n2{animation-delay:.7s}.n3{animation-delay:1.4s}.n4{animation-delay:2.1s}@keyframes note{0%,8%{opacity:0;transform:translateX(-46px)}18%,82%{opacity:1;transform:translateX(0)}94%,100%{opacity:0;transform:translateX(24px)}}.bar{transform-origin:left;animation:bar 12s ease-in-out infinite}@keyframes bar{0%,10%{transform:scaleX(0)}35%,85%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}.total{animation:total 12s ease-in-out infinite}@keyframes total{0%,28%{opacity:.25}42%,86%{opacity:1}96%,100%{opacity:.25}}.pulse{animation:pulse 3s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}</style></defs>
+<rect width="1200" height="430" fill="url(#bg)"/><rect width="1200" height="430" fill="url(#halo)"/>
+<text x="60" y="58" font-size="26" font-weight="700" fill="#e8f6ff">THE VAULT COUNTS IT OUT</text>
+<text x="60" y="88" font-size="17" fill="#8fb3c7">fewest notes · multiples of Rs 500 · max Rs 25,000 / transaction</text>
+<g><circle cx="300" cy="205" r="132" fill="#0b1e2e" stroke="#2a5a73" stroke-width="4"/>
+<circle cx="300" cy="205" r="112" fill="none" stroke="#ffd166" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 10" class="spinr"/>
+<g class="spin"><line x1="338.0" y1="205.0" x2="392.0" y2="205.0" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="392.0" cy="205.0" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="326.9" y1="231.9" x2="365.1" y2="270.1" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="365.1" cy="270.1" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="300.0" y1="243.0" x2="300.0" y2="297.0" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="300.0" cy="297.0" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="273.1" y1="231.9" x2="234.9" y2="270.1" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="234.9" cy="270.1" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="262.0" y1="205.0" x2="208.0" y2="205.0" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="208.0" cy="205.0" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="273.1" y1="178.1" x2="234.9" y2="139.9" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="234.9" cy="139.9" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="300.0" y1="167.0" x2="300.0" y2="113.0" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="300.0" cy="113.0" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/><line x1="326.9" y1="178.1" x2="365.1" y2="139.9" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity=".8"/><circle cx="365.1" cy="139.9" r="11" fill="#0d2436" stroke="#ffd166" stroke-width="3"/></g>
+<circle cx="300" cy="205" r="42" fill="#102f45" stroke="#2ee6a8" stroke-width="3"/>
+<text x="300" y="199" text-anchor="middle" font-size="19" font-weight="700" fill="#e8f6ff">SMIT</text>
+<text x="300" y="223" text-anchor="middle" font-size="15" fill="#2ee6a8">BANK</text>
+<text x="300" y="372" text-anchor="middle" font-size="16" fill="#5f7d95">╭─ vault ─╮  Rs 5,000 · 1,000 · 500</text></g>
+<g class="note n1"><rect x="590" y="94" width="500" height="58" rx="12" fill="#0d2436" stroke="#ffd166" stroke-opacity=".55"/>
+<text x="618" y="131" font-size="24" font-weight="700" fill="#ffd166">Rs 5,000</text><text x="770" y="131" font-size="22" fill="#d7f9e8">× 1</text>
+<text x="1062" y="131" text-anchor="end" font-size="22" fill="#e8f6ff">Rs 5,000</text>
+<rect class="bar" x="618" y="142" width="420" height="5" rx="2.5" fill="#ffd166"/></g><g class="note n2"><rect x="590" y="170" width="500" height="58" rx="12" fill="#0d2436" stroke="#2ee6a8" stroke-opacity=".55"/>
+<text x="618" y="207" font-size="24" font-weight="700" fill="#2ee6a8">Rs 1,000</text><text x="770" y="207" font-size="22" fill="#d7f9e8">× 2</text>
+<text x="1062" y="207" text-anchor="end" font-size="22" fill="#e8f6ff">Rs 2,000</text>
+<rect class="bar" x="618" y="218" width="300" height="5" rx="2.5" fill="#2ee6a8"/></g><g class="note n3"><rect x="590" y="246" width="500" height="58" rx="12" fill="#0d2436" stroke="#7dd3fc" stroke-opacity=".55"/>
+<text x="618" y="283" font-size="24" font-weight="700" fill="#7dd3fc">Rs 500</text><text x="770" y="283" font-size="22" fill="#d7f9e8">× 1</text>
+<text x="1062" y="283" text-anchor="end" font-size="22" fill="#e8f6ff">Rs 500</text>
+<rect class="bar" x="618" y="294" width="150" height="5" rx="2.5" fill="#7dd3fc"/></g>
+<g class="total"><rect x="590" y="342" width="500" height="58" rx="12" fill="#123524" stroke="#2ee6a8"/>
+<text x="618" y="379" font-size="23" font-weight="700" fill="#e8f6ff">Total · 4 notes</text>
+<text x="1062" y="379" text-anchor="end" font-size="26" font-weight="700" fill="#2ee6a8">Rs 7,500</text></g>
+<circle class="pulse" cx="1140" cy="52" r="7" fill="#2ee6a8"/>
+</svg>
