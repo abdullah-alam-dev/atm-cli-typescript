@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Masked PIN and three-strike lockout</title>
+<desc id="desc">Animated security flow: the PIN appears only as masked stars, three wrong attempts strike out, and the account locks for 15 minutes.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1424"/><stop offset="1" stop-color="#071522"/></linearGradient>
+<radialGradient id="halo" cx=".78" cy=".5" r=".5"><stop offset="0" stop-color="#5f1d2e" stop-opacity=".55"/><stop offset="1" stop-color="#5f1d2e" stop-opacity="0"/></radialGradient>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}.star{opacity:0;animation:star 12s linear infinite}@keyframes star{0%,6%{opacity:0}12%,88%{opacity:1}96%,100%{opacity:0}}.s2{animation-delay:.45s}.s3{animation-delay:.9s}.s4{animation-delay:1.35s}.s5{animation-delay:1.8s}.strike{animation:strike 12s ease-in-out infinite}@keyframes strike{0%,34%{fill:#123524;stroke:#2ee6a8}46%,88%{fill:#4a1620;stroke:#ff5f57}96%,100%{fill:#123524;stroke:#2ee6a8}}.st2{animation-delay:.8s}.st3{animation-delay:1.6s}.xmark{opacity:0;animation:xmark 12s ease-in-out infinite}@keyframes xmark{0%,34%{opacity:0}46%,88%{opacity:1}96%,100%{opacity:0}}.x2{animation-delay:.8s}.x3{animation-delay:1.6s}.shackle{transform-origin:930px 150px;animation:shackle 12s ease-in-out infinite}@keyframes shackle{0%,42%{transform:translateY(-22px) rotate(-9deg)}56%,88%{transform:translateY(0) rotate(0)}96%,100%{transform:translateY(-22px) rotate(-9deg)}}.locked{opacity:0;animation:locked 12s ease-in-out infinite}@keyframes locked{0%,52%{opacity:0}62%,88%{opacity:1}96%,100%{opacity:0}}.cursor{animation:blink 1s steps(1) infinite}@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}.ring{transform-origin:930px 205px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style></defs>
+<rect width="1200" height="400" fill="url(#bg)"/><rect width="1200" height="400" fill="url(#halo)"/>
+<text x="60" y="58" font-size="26" font-weight="700" fill="#e8f6ff">MASKED PIN · 3-STRIKE LOCKOUT</text>
+<text x="60" y="88" font-size="17" fill="#8fb3c7">scrypt-hashed at rest · constant-time compare · lock survives restart</text>
+<rect x="60" y="112" width="540" height="72" rx="14" fill="#0d2436" stroke="#1e4a5f"/>
+<text x="88" y="158" font-size="25" fill="#d7f9e8">? PIN:</text><text class="star s1" x="330" y="150" font-size="44" font-weight="700" fill="#ffd166">*</text><text class="star s2" x="374" y="150" font-size="44" font-weight="700" fill="#ffd166">*</text><text class="star s3" x="418" y="150" font-size="44" font-weight="700" fill="#ffd166">*</text><text class="star s4" x="462" y="150" font-size="44" font-weight="700" fill="#ffd166">*</text><text class="star s5" x="506" y="150" font-size="44" font-weight="700" fill="#ffd166">*</text>
+<rect class="cursor" x="560" y="130" width="13" height="34" fill="#2ee6a8"/>
+<g><circle class="strike st1" cx="150" cy="272" r="42" stroke-width="3"/>
+<text class="xmark x1" x="150" y="287" text-anchor="middle" font-size="40" font-weight="700" fill="#ff8a80">✖</text>
+<text x="150" y="342" text-anchor="middle" font-size="16" fill="#8fb3c7">strike 1</text></g><g><circle class="strike st2" cx="300" cy="272" r="42" stroke-width="3"/>
+<text class="xmark x2" x="300" y="287" text-anchor="middle" font-size="40" font-weight="700" fill="#ff8a80">✖</text>
+<text x="300" y="342" text-anchor="middle" font-size="16" fill="#8fb3c7">strike 2</text></g><g><circle class="strike st3" cx="450" cy="272" r="42" stroke-width="3"/>
+<text class="xmark x3" x="450" y="287" text-anchor="middle" font-size="40" font-weight="700" fill="#ff8a80">✖</text>
+<text x="450" y="342" text-anchor="middle" font-size="16" fill="#8fb3c7">strike 3</text></g>
+<text x="520" y="280" font-size="34" fill="#5f7d95">──▶</text>
+<g><circle class="ring" cx="930" cy="205" r="128" fill="none" stroke="#ff5f57" stroke-opacity=".4" stroke-width="2" stroke-dasharray="8 12"/>
+<path class="shackle" d="M 868 196 V 150 a 62 62 0 0 1 124 0 V 196" fill="none" stroke="#ffd166" stroke-width="18" stroke-linecap="round"/>
+<rect x="838" y="190" width="184" height="132" rx="20" fill="#2a1a12" stroke="#ffd166" stroke-width="3"/>
+<circle cx="930" cy="240" r="17" fill="#ffd166"/><rect x="922" y="240" width="16" height="42" rx="8" fill="#ffd166"/></g>
+<g class="locked"><rect x="760" y="338" width="340" height="44" rx="22" fill="#4a1620" stroke="#ff5f57"/>
+<text x="930" y="367" text-anchor="middle" font-size="20" font-weight="700" fill="#ffb4ab">LOCKED · 15 MINUTES</text></g>
+</svg>
