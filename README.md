@@ -10,6 +10,8 @@ check your mini statement — then quit, come back tomorrow, and your balance
 is still there. All in **Pakistani Rupees**, all in **strict TypeScript**,
 with **zero runtime dependencies**.
 
+<img src="docs/readme/hero-terminal.svg" alt="Animated ATM CLI terminal session: signing in as abdullah with a masked PIN, withdrawing Rs 7,500 as one Rs 5,000, two Rs 1,000 and one Rs 500 note, leaving a balance of Rs 142,500" width="100%">
+
 [![CI](https://github.com/abdullah-alam-dev/atm-cli-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/atm-cli-typescript/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.18-339933?logo=node.js&logoColor=white)
@@ -76,6 +78,12 @@ A captured session from `npm start`, keystrokes piped in, colors stripped,
 main menu shown in full only the first time. Typed interactively it looks
 the same, except the PIN appears as `*` characters while you type it.
 Note the deliberate wrong PIN first — the machine counts your attempts.
+
+<div align="center">
+
+<img src="docs/readme/vault-notes.svg" alt="Animated SMIT Bank vault counting out a Rs 7,500 withdrawal in the fewest notes: one Rs 5,000, two Rs 1,000 and one Rs 500" width="100%">
+
+</div>
 
 ```text
   ╭────────────────────────────────────────────────────╮
@@ -191,6 +199,12 @@ Note the deliberate wrong PIN first — the machine counts your attempts.
 - **🧾 Mini statement & receipts** — your 10 most recent transactions,
   newest first, with timestamps, references and running balances; boxed
   receipts for withdrawals, deposits and transfers.
+
+<div align="center">
+
+<img src="docs/readme/pin-lockout.svg" alt="Animated security flow: the PIN appears only as masked stars, three wrong attempts strike out, and the account locks for 15 minutes" width="100%">
+
+</div>
 
 ### Engineering, quietly doing the heavy lifting
 
